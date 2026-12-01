@@ -3,10 +3,10 @@ title: "第 2 课 - 添加星级评分：快速上手"
 description: "在 GitHub Copilot app 中启动第一个智能体会话，对游戏卡片进行一项小改动，并通过第一个拉取请求合并更改。"
 authors:
   - geektrainer
-lastUpdated: 2026-07-09
+lastUpdated: 2026-10-22
 ---
 
-在上一课中，你浏览了工作区并使用了快速聊天。现在可以启动**智能体会话**，对项目进行第一次更改。此次改动很小：游戏数据中已有星级评分，但主页上的游戏卡片尚未显示。你将要求智能体显示评分、审查更改，并通过第一个拉取请求合并更改。
+上一课中，你浏览了工作区并使用了快速聊天。现在可以启动**智能体会话**，对项目进行第一次更改。此次改动很小：游戏数据中已有星级评分，但主页上的游戏卡片尚未显示。你将要求智能体显示评分、审查更改，并通过第一个拉取请求合并更改。
 
 本课将介绍如何：
 
@@ -31,9 +31,9 @@ Tailspin Toys 中的每款游戏都可以有星级评分，该评分已显示在
 现在启动新会话，探索项目并实现功能。在[上一课][prior-lesson]中，你从 GitHub 存储库添加了项目。接下来为该存储库创建新会话并请求更改。
 
 1. 返回（或打开）GitHub Copilot app。
-2. 选择 **Projects** 旁的 **+**。
-3. 选择 `tailspin-toys` 作为存储库。
-4. 在提示框下方选择 **new working tree** 和 **Interactive** 模式。使用以下提示词请求更改：
+2. 选择侧边栏顶部的 **+**，开始会话。
+3. 选择 `tailspin-toys` 存储库。
+4. 选择**新工作树**，并在提示框下方选择 **Interactive** 模式。使用以下提示词请求更改：
 
     ```plaintext
     Show each game's starRating out of 5 in the game cards on the list page. If the rating is null, show "No rating yet". Keep the card layout as it is, add tests, and run the relevant checks.
@@ -47,11 +47,11 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 所有 AI 生成的更改在合并前都应接受审查，即使改动很小。接下来直接在 Copilot app 中探索这些更改。
 
-1. 在应用右上角选择 **Toggle review panel**。差异屏幕会打开，显示 Copilot 所做的所有待处理更改。
+1. 在应用右上角选择 **Toggle review panel**。在打开的面板中选择 **Changes**，查看已更改文件及其差异。
 
     ![GitHub Copilot app 顶部工具栏，箭头指向 Create PR 右侧的 Toggle review panel 按钮](../../../_images/app-2-review-panel.png)
 
-2. 应会看到核心游戏详情显示文件 `GameCard.astro` 中新增了代码。代码应与以下示例类似：一个小代码块，在评分存在时呈现评分，在 `starRating` 为 `null` 时回退到 "No rating yet"：
+2. 应会看到用于显示游戏详情的核心文件 `GameCard.astro` 中新增了代码。代码应与以下示例类似：当评分存在时显示评分；当 `starRating` 为 `null` 时，则显示 "No rating yet"：
 
    ```astro
    {game.starRating !== null ? (
@@ -70,7 +70,7 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 ## 检查更改
 
-打开浏览器前，先审查智能体的自动化检查结果。确认测试覆盖数值类型的 `starRating` 和 `null` 回退状态。缺少先决条件或跳过检查不算通过；批准安装请求前先审查。
+打开浏览器前，先审查智能体的自动化检查结果。确认测试覆盖数值类型的 `starRating` 和 `null` 回退状态。缺少先决条件或跳过检查不算通过；批准任何安装请求前先审查。
 
 当然，不能只阅读代码就假定它能正常运行。让 Copilot 打开网站，以便检查更新后的 UI。可以让它启动网站，并在浏览器画布中打开。
 
@@ -97,20 +97,21 @@ Copilot app 首先创建新的工作树，即项目的隔离副本。随后，�
 
 1. 选择右上角的 **Create PR**。
 2. 如果系统提示，请选择 **Sign in with your browser**，并按照提示完成身份验证。
-3. Copilot 开始创建 PR。
-4. 选择聊天上方的 **PR** 气泡，在审查窗格中打开并查看拉取请求。可根据需要在此审查 PR。
-5. 准备好后，选择 **Ready to merge**。
-6. 在新对话框窗口中选择 **Merge pull request**，合并拉取请求。
+3. 如果 Copilot 说明存储库策略要求先有匹配的议题才能创建 PR，请确认让它遵循此流程。
+4. Copilot 将开始创建 PR。
+5. 选择聊天上方的 **PR** 气泡，在审查窗格中打开 PR，并按需审查。
+6. 准备好后，选择 **Ready to merge**。
+7. 在新对话框中选择 **Merge pull request**，合并拉取请求。
 
 ## 总结与后续步骤
 
-你已启动第一个智能体会话，并交付了第一次更改。具体而言，你：
+恭喜！你使用 GitHub Copilot app 交付了第一个更改。具体而言，你：
 
 - 启动了智能体会话，并了解了会话的结构。
 - 指示智能体对游戏卡片进行一项范围明确的小改动。
 - 在工作区差异视图中审查了更改。
 - 在本地运行应用，并在浏览器中确认了星级评分。
-- 打开了 PR 1，审查了检查结果，并明确执行了合并。
+- 打开了第一个 PR，审查其检查结果，并明确执行了合并。
 
 接下来，你将[从筛选功能议题开始，并使用 Plan 和 Autopilot 模式][next-lesson]构建一项更大的功能。
 
